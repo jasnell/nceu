@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import {
   type IconName,
   LinkIcon,
@@ -10,6 +11,7 @@ import {
 } from "./shared";
 import { eventDates, sponsorTiers2027, ticketsUrl, venue } from "./event";
 import { playlistUrl } from "./2026/event";
+import { SponsorLogo } from "./2026/sponsors";
 
 const watchCta = {
   href: playlistUrl,
@@ -354,20 +356,48 @@ export default function Page() {
               Supported by teams investing in the JavaScript ecosystem.
             </h2>
             <p className="section-copy">
-              Partners for 2027 will be announced here. See who made{" "}
+              More partners for 2027 will be announced here. See who made{" "}
               <a href="/2026#partners">the 2026 edition</a> happen.
             </p>
           </div>
           <div className="sponsor-stack">
             {sponsorTiers2027.map((tier) => (
-              <article key={tier} className="sponsor-tier">
+              <article
+                key={tier.tier}
+                className="sponsor-tier"
+                style={
+                  { "--logo-h": `${tier.logoHeight}px` } as CSSProperties
+                }
+              >
                 <div className="tier-intro">
-                  <p className="tier-name">{tier}</p>
+                  <p className="tier-name">{tier.tier}</p>
                 </div>
-                <div className="sponsor-logo-grid">
-                  <div className="sponsor-placeholder">
-                    <span>To be announced soon</span>
-                  </div>
+                <div
+                  className={`sponsor-logo-grid${
+                    tier.layoutCols
+                      ? ` sponsor-logo-grid-${tier.layoutCols}`
+                      : ""
+                  }`}
+                >
+                  {tier.sponsors.length > 0 ? (
+                    tier.sponsors.map((sponsor) => (
+                      <a
+                        key={sponsor.name}
+                        className="sponsor-tile"
+                        href={sponsor.href}
+                        {...externalLinkProps(sponsor.name)}
+                      >
+                        <span className={sponsor.logoFrameClassName}>
+                          <SponsorLogo sponsor={sponsor} />
+                        </span>
+                        <strong>{sponsor.name}</strong>
+                      </a>
+                    ))
+                  ) : (
+                    <div className="sponsor-placeholder">
+                      <span>To be announced soon</span>
+                    </div>
+                  )}
                 </div>
               </article>
             ))}

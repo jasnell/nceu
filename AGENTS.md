@@ -61,7 +61,7 @@ Agent-facing notes for the NodeConf EU 2026 website.
 
 ## Sponsor Section Notes
 
-- Sponsor tiers are data-driven from `sponsorTiers` in `app/2026/sponsors.tsx` (2026) and `sponsorTiers2027` in `app/event.ts` (2027, names only until sponsors are announced).
+- Sponsor tiers are data-driven from `sponsorTiers` in `app/2026/sponsors.tsx` (2026) and `sponsorTiers2027` in `app/event.ts` (2027, same `SponsorTier` shape; a tier with an empty `sponsors` list shows the "To be announced soon" placeholder).
 - Some sponsor logos need dark-mode support via logo frame treatments instead of blanket filters.
 - Single-color logos instead set `logoDark` alongside `logo`, which renders both assets and swaps them on the theme (`sponsor-logo-variant-light` / `-dark`).
 - Empty sponsor tiers should align visually with populated tiers.
